@@ -1,26 +1,187 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0f17;
+  --foreground: #e5e7eb;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-pretendard), system-ui, -apple-system, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
+  position: relative;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+/* 차가운 톤의 부드러운 배경 그라데이션 (검정 → 슬레이트 그레이)
+   모바일에서도 스크롤 시 흔들리지 않도록 fixed 레이어로 깔아 둠 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(125, 155, 205, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(90, 110, 150, 0.14), transparent 70%),
+    linear-gradient(170deg, #05070c 0%, #0e131d 40%, #1c2230 75%, #2b3241 100%);
+}
+
+/* ───────── 프로필 사진: 둥글고 살짝 입체감 ───────── */
+.avatar-frame {
+  position: relative;
+  border-radius: 9999px;
+  padding: 3px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.2));
+  box-shadow:
+    0 18px 40px -12px rgba(0, 0, 0, 0.7),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* 사진 위 은은한 빛 반사 */
+.avatar-frame::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28), transparent 55%);
+  box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+/* ───────── 링크 카드: 글래스모피즘 ───────── */
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+/* 절제된 호버: 1px 들림 + 아주 약간 밝아짐 */
+.glass-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 28px -10px rgba(0, 0, 0, 0.55);
+}
+
+.glass-card:active {
+  transform: translateY(0);
+}
+
+.glass-card:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 3px;
+}
+
+.glass-default {
+  color: #f1f5f9;
+}
+.glass-default:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* 인스타그램: 반짝이는 분홍 + 파란 네온 (유리 질감 유지) */
+.glass-neon {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: linear-gradient(
+    120deg,
+    rgba(255, 47, 185, 0.75),
+    rgba(255, 122, 217, 0.7),
+    rgba(0, 229, 255, 0.7),
+    rgba(59, 130, 246, 0.75),
+    rgba(255, 47, 185, 0.75)
+  );
+  background-size: 300% 300%;
+  animation: neon-flow 8s ease infinite;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 0 14px rgba(255, 47, 185, 0.35),
+    0 0 26px rgba(0, 229, 255, 0.25);
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+}
+.glass-neon:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 18px rgba(255, 47, 185, 0.45),
+    0 0 32px rgba(0, 229, 255, 0.32);
+}
+
+/* 카드 위를 지나가는 반짝임 */
+.glass-neon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: neon-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 카카오톡: 갈색 테두리 + 노란 유리 */
+.glass-kakao {
+  color: #3c1e1e;
+  border-color: #3c1e1e;
+  background: rgba(254, 229, 0, 0.88);
+}
+.glass-kakao:hover {
+  border-color: #3c1e1e;
+  background: rgba(254, 229, 0, 0.95);
+}
+
+/* 깃허브: 하얀 테두리 + 검은 유리 */
+.glass-github {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.55);
+}
+.glass-github:hover {
+  border-color: #fff;
+  background: rgba(0, 0, 0, 0.68);
+}
+
+@keyframes neon-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes neon-shine {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card,
+  .glass-neon,
+  .glass-neon::after {
+    animation: none;
+    transition: none;
+  }
+  .glass-card:hover {
+    transform: none;
+  }
 }
