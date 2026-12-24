@@ -1,14 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 type Props = {
   title: string;
   copyText: string;
   className: string;
+  icon?: ReactNode;
 };
 
-export default function CopyCard({ title, copyText, className }: Props) {
+export default function CopyCard({ title, copyText, className, icon }: Props) {
   const [copied, setCopied] = useState(false);
 
   async function handleClick() {
@@ -24,6 +25,7 @@ export default function CopyCard({ title, copyText, className }: Props) {
 
   return (
     <button type="button" onClick={handleClick} className={`${className} cursor-pointer`}>
+      {icon}
       <span aria-live="polite">{copied ? "복사됐어요! ✓" : title}</span>
     </button>
   );

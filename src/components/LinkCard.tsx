@@ -1,9 +1,11 @@
-import type { LinkItem, LinkTheme } from "@/data/profile";
+import type { IconType } from "react-icons";
+import { SiGithub, SiInstagram, SiKakaotalk } from "react-icons/si";
+import type { LinkIcon, LinkItem, LinkTheme } from "@/data/profile";
 import CopyCard from "@/components/CopyCard";
 
 // 공통 글래스 카드 + 레이아웃 (스타일 상세는 globals.css)
 const base =
-  "glass-card block w-full rounded-2xl px-6 py-4 text-center text-[15px] font-medium tracking-tight";
+  "glass-card flex w-full items-center justify-center rounded-2xl px-14 py-4 text-center text-[15px] font-medium tracking-tight";
 
 const themes: Record<LinkTheme, string> = {
   default: "glass-default",
@@ -12,15 +14,28 @@ const themes: Record<LinkTheme, string> = {
   github: "glass-github", // 하얀 테두리 + 검은 배경
 };
 
-export default function LinkCard({ title, url, copyText, theme = "default" }: LinkItem) {
+const icons: Record<LinkIcon, IconType> = {
+  instagram: SiInstagram,
+  kakaotalk: SiKakaotalk,
+  github: SiGithub,
+};
+
+export default function LinkCard({ title, url, copyText, theme = "default", icon }: LinkItem) {
   const className = `${base} ${themes[theme]}`;
+  const Icon = icon ? icons[icon] : null;
+
+  // 로고는 카드 왼쪽에 고정, 제목은 가운데 정렬 유지
+  const iconNode = Icon ? (
+    <Icon aria-hidden className="absolute left-5 h-5 w-5 shrink-0" />
+  ) : null;
 
   if (copyText !== undefined) {
-    return <CopyCard title={title} copyText={copyText} className={className} />;
+    return <CopyCard title={title} copyText={copyText} className={className} icon={iconNode} />;
   }
 
   return (
     <a href={url} target="_blank" rel="noopener noreferrer" className={className}>
+      {iconNode}
       <span className="relative">{title}</span>
     </a>
   );
