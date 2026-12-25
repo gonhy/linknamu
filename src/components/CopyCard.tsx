@@ -7,12 +7,15 @@ type Props = {
   copyText: string;
   className: string;
   icon?: ReactNode;
+  extra?: ReactNode; // 오른쪽 표시 (클릭 수)
+  onClick?: () => void;
 };
 
-export default function CopyCard({ title, copyText, className, icon }: Props) {
+export default function CopyCard({ title, copyText, className, icon, extra, onClick }: Props) {
   const [copied, setCopied] = useState(false);
 
   async function handleClick() {
+    onClick?.();
     try {
       await navigator.clipboard.writeText(copyText);
       setCopied(true);
@@ -27,6 +30,7 @@ export default function CopyCard({ title, copyText, className, icon }: Props) {
     <button type="button" onClick={handleClick} className={`${className} cursor-pointer`}>
       {icon}
       <span aria-live="polite">{copied ? "복사됐어요! ✓" : title}</span>
+      {extra}
     </button>
   );
 }
